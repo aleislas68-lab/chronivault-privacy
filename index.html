@@ -1,0 +1,495 @@
+<title>ChroniVault — Política de Privacidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+  /* Layout: single-column document, constrained width, vault-green + gold palette */
+  :root {
+    --bg:        #F7F5F0;
+    --bg-card:   #FFFFFF;
+    --fg:        #1A1A1A;
+    --fg-muted:  #5A5750;
+    --accent:    #2D6A4F;
+    --gold:      #C9A84C;
+    --border:    #E2DDD6;
+    --hero-bg:   #1A2B22;
+    --hero-fg:   #F7F5F0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #111A14;
+      --bg-card:   #1C2920;
+      --fg:        #EDE9E1;
+      --fg-muted:  #9B978F;
+      --accent:    #4A9B72;
+      --gold:      #D4A832;
+      --border:    #2A3B2E;
+      --hero-bg:   #0D1610;
+      --hero-fg:   #EDE9E1;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:        #111A14;
+    --bg-card:   #1C2920;
+    --fg:        #EDE9E1;
+    --fg-muted:  #9B978F;
+    --accent:    #4A9B72;
+    --gold:      #D4A832;
+    --border:    #2A3B2E;
+    --hero-bg:   #0D1610;
+    --hero-fg:   #EDE9E1;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--hero-bg);
+    color: var(--hero-fg);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding: 56px max(32px, env(safe-area-inset-left, 0px)) 48px;
+    text-align: center;
+  }
+  .hero-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), #1A4A34);
+    border: 2px solid var(--gold);
+    margin-bottom: 20px;
+  }
+  .hero-lock svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--hero-fg);
+    margin-bottom: 8px;
+  }
+  .hero .app-name {
+    color: var(--gold);
+  }
+  .hero .subtitle {
+    font-size: 14px;
+    color: rgba(237, 233, 225, 0.65);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero .meta {
+    display: inline-flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(237, 233, 225, 0.55);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201, 168, 76, 0.2);
+  }
+  .hero .meta span { display: flex; align-items: center; gap: 6px; }
+  .hero .meta strong { color: var(--gold); font-weight: 500; }
+
+  /* Page body */
+  .page-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-block: 48px;
+  }
+
+  /* Table of contents */
+  .toc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+  .toc h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .toc ol {
+    list-style: decimal;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toc a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.15s;
+  }
+  .toc a:hover { color: var(--accent); }
+
+  /* Sections */
+  section {
+    margin-bottom: 48px;
+    scroll-margin-top: 24px;
+  }
+  section h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(19px, 3vw, 22px);
+    font-weight: 700;
+    color: var(--fg);
+    text-wrap: balance;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+  }
+  section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--fg);
+    margin: 20px 0 8px;
+  }
+  section p {
+    color: var(--fg-muted);
+    margin-bottom: 12px;
+    max-width: 68ch;
+  }
+  section ul, section ol {
+    padding-left: 20px;
+    color: var(--fg-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  section ul li, section ol li { max-width: 64ch; }
+
+  /* Info boxes */
+  .info-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .info-box .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .info-box .content { min-width: 0; }
+  .info-box p { margin-bottom: 0; font-size: 14px; }
+  .info-box.highlight { border-left: 4px solid var(--gold); }
+  .info-box.caution  { border-left: 4px solid #D97706; }
+
+  /* Contact card */
+  .contact-card {
+    background: var(--hero-bg);
+    color: var(--hero-fg);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .contact-card h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    color: var(--hero-fg);
+    margin-bottom: 8px;
+    border: none;
+    padding: 0;
+  }
+  .contact-card p {
+    color: rgba(237,233,225,0.65);
+    max-width: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .contact-email {
+    display: inline-block;
+    background: var(--gold);
+    color: #1A1A1A;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    word-break: break-all;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding-block: 32px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--fg-muted);
+    margin-top: 16px;
+  }
+  footer strong { color: var(--gold); }
+
+  /* Separator */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+</style>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-lock">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+    </svg>
+  </div>
+  <p class="subtitle">Aplicación Móvil y de Escritorio</p>
+  <h1>Política de Privacidad<br><span class="app-name">ChroniVault</span></h1>
+  <div class="meta">
+    <span>📅 <strong>Vigente desde:</strong> 1 de noviembre de 2025</span>
+    <span>🔄 <strong>Última actualización:</strong> Octubre 2026</span>
+    <span>🌐 <strong>Idioma:</strong> Español</span>
+  </div>
+</header>
+
+<div class="page-wrapper">
+
+  <!-- Introducción -->
+  <div class="info-box highlight">
+    <span class="icon">🔒</span>
+    <div class="content">
+      <p><strong>Tu privacidad es fundamental para nosotros.</strong> ChroniVault está diseñado para documentar los momentos más importantes de tu vida y tus proyectos. Tomamos muy en serio la protección de tu información personal. Esta política explica de manera clara qué datos recopilamos, por qué los necesitamos y cómo los protegemos.</p>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <nav class="toc">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#s1">Quiénes Somos</a></li>
+      <li><a href="#s2">Información que Recopilamos</a></li>
+      <li><a href="#s3">Cómo Usamos tu Información</a></li>
+      <li><a href="#s4">Almacenamiento y Seguridad</a></li>
+      <li><a href="#s5">Compartir Información con Terceros</a></li>
+      <li><a href="#s6">Permisos de la Aplicación</a></li>
+      <li><a href="#s7">Tus Derechos</a></li>
+      <li><a href="#s8">Retención de Datos</a></li>
+      <li><a href="#s9">Menores de Edad</a></li>
+      <li><a href="#s10">Cambios a esta Política</a></li>
+      <li><a href="#s11">Contacto</a></li>
+    </ol>
+  </nav>
+
+  <!-- Sección 1 -->
+  <section id="s1">
+    <h2><span class="num">1</span> Quiénes Somos</h2>
+    <p>ChroniVault es una aplicación de documentación cronológica desarrollada y operada de manera independiente. La aplicación está disponible para dispositivos Android y computadoras con Windows.</p>
+    <p>Para consultas sobre privacidad, puedes contactarnos en: <strong>soporte@chronivault.com</strong></p>
+  </section>
+
+  <!-- Sección 2 -->
+  <section id="s2">
+    <h2><span class="num">2</span> Información que Recopilamos</h2>
+
+    <h3>2.1 Información que tú nos proporcionas</h3>
+    <ul>
+      <li><strong>Datos de proyectos:</strong> Nombres, descripciones y contenido de los proyectos que creas dentro de la aplicación.</li>
+      <li><strong>Eventos y registros:</strong> Textos, fechas, notas y etiquetas que añades a tu línea de tiempo.</li>
+      <li><strong>Archivos multimedia:</strong> Fotos, videos, audios y documentos que adjuntas a tus eventos (almacenados localmente en tu dispositivo).</li>
+      <li><strong>Clave de licencia:</strong> El código de activación que introduces para acceder a la versión completa.</li>
+    </ul>
+
+    <h3>2.2 Información técnica recopilada automáticamente</h3>
+    <ul>
+      <li><strong>Identificador de dispositivo:</strong> Un ID único generado por tu sistema operativo, usado exclusivamente para vincular tu licencia a tu dispositivo y prevenir el uso no autorizado.</li>
+      <li><strong>Fecha de instalación:</strong> Registrada localmente para gestionar el período de prueba gratuito de 30 días.</li>
+    </ul>
+
+    <h3>2.3 Lo que NO recopilamos</h3>
+    <div class="info-box">
+      <span class="icon">✅</span>
+      <div class="content">
+        <p>ChroniVault <strong>no recopila</strong>: tu nombre real, dirección de correo electrónico (salvo que nos contactes directamente), número de teléfono, ubicación GPS, historial de navegación, ni ninguna información de uso o telemetría dentro de la aplicación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3 -->
+  <section id="s3">
+    <h2><span class="num">3</span> Cómo Usamos tu Información</h2>
+    <p>La información recopilada se usa únicamente para los siguientes fines:</p>
+    <ul>
+      <li><strong>Verificación de licencia:</strong> Comprobar que tu clave de activación es válida y que está vinculada a tu dispositivo, consultando nuestra base de datos segura en Firebase/Firestore.</li>
+      <li><strong>Gestión del período de prueba:</strong> Determinar si tu período de 30 días gratuitos está activo.</li>
+      <li><strong>Funcionamiento local:</strong> Todos tus proyectos, eventos y archivos multimedia se almacenan exclusivamente en tu dispositivo y no son transmitidos a ningún servidor externo.</li>
+    </ul>
+  </section>
+
+  <!-- Sección 4 -->
+  <section id="s4">
+    <h2><span class="num">4</span> Almacenamiento y Seguridad</h2>
+
+    <h3>4.1 Almacenamiento local</h3>
+    <p>Todo el contenido que creas en ChroniVault — proyectos, eventos, fotos, videos, audios y documentos — se almacena <strong>únicamente en tu dispositivo</strong>. Tú eres el único propietario de tus datos.</p>
+
+    <h3>4.2 Datos en la nube</h3>
+    <p>Los únicos datos que se transmiten a nuestros servidores son:</p>
+    <ul>
+      <li>Tu clave de licencia (para verificación)</li>
+      <li>El identificador de tu dispositivo (para vincular la licencia)</li>
+      <li>La fecha de activación de la licencia</li>
+    </ul>
+    <p>Esta información se almacena en <strong>Google Firebase/Firestore</strong>, una plataforma segura certificada conforme a ISO 27001, SOC 1, SOC 2 y SOC 3.</p>
+
+    <h3>4.3 Medidas de seguridad</h3>
+    <ul>
+      <li>Las comunicaciones con nuestros servidores se realizan mediante HTTPS (cifrado TLS)</li>
+      <li>No almacenamos contraseñas ni datos de pago en nuestros servidores</li>
+      <li>Los pagos son procesados de forma segura por LemonSqueezy, un procesador de pagos certificado PCI-DSS</li>
+    </ul>
+
+    <div class="info-box caution">
+      <span class="icon">⚠️</span>
+      <div class="content">
+        <p><strong>Respaldo de tus datos:</strong> Como tus datos se almacenan localmente, te recomendamos hacer copias de seguridad periódicas usando la función de respaldo integrada en ChroniVault. La pérdida, robo o daño de tu dispositivo podría resultar en la pérdida de tu contenido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 5 -->
+  <section id="s5">
+    <h2><span class="num">5</span> Compartir Información con Terceros</h2>
+    <p>ChroniVault <strong>no vende, arrienda ni comercializa</strong> tu información personal a terceros.</p>
+    <p>Únicamente compartimos datos con los siguientes proveedores de servicios esenciales:</p>
+
+    <ul>
+      <li><strong>Google Firebase / Firestore:</strong> Para el almacenamiento seguro de datos de licencias. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Política de privacidad de Google</a>.</li>
+      <li><strong>LemonSqueezy:</strong> Para el procesamiento seguro de pagos al adquirir una licencia. Ellos manejan toda la información de pago; ChroniVault nunca accede a datos de tu tarjeta. <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Política de privacidad de LemonSqueezy</a>.</li>
+    </ul>
+
+    <p>Podríamos divulgar información si así lo exige una orden judicial o ley aplicable, pero nunca lo haríamos voluntariamente.</p>
+  </section>
+
+  <!-- Sección 6 -->
+  <section id="s6">
+    <h2><span class="num">6</span> Permisos de la Aplicación</h2>
+    <p>ChroniVault solicita los siguientes permisos en Android para funcionar correctamente:</p>
+
+    <ul>
+      <li><strong>Almacenamiento / Galería (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, READ_MEDIA_AUDIO):</strong> Para que puedas adjuntar fotos, videos y audios existentes a tus eventos.</li>
+      <li><strong>Almacenamiento externo de lectura (READ_EXTERNAL_STORAGE):</strong> En dispositivos con Android 9 o anterior, para acceder a archivos multimedia.</li>
+      <li><strong>Almacenamiento externo de escritura (WRITE_EXTERNAL_STORAGE):</strong> En dispositivos con Android 9 o anterior, para guardar archivos de respaldo.</li>
+      <li><strong>Internet (INTERNET):</strong> Exclusivamente para verificar tu licencia con nuestros servidores.</li>
+    </ul>
+
+    <div class="info-box">
+      <span class="icon">📱</span>
+      <div class="content">
+        <p>ChroniVault <strong>no solicita</strong> acceso a tu cámara, micrófono, ubicación, contactos, calendario ni ningún otro dato sensible del dispositivo más allá de los listados arriba.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 7 -->
+  <section id="s7">
+    <h2><span class="num">7</span> Tus Derechos</h2>
+    <p>Tienes los siguientes derechos sobre tu información:</p>
+
+    <ul>
+      <li><strong>Acceso:</strong> Puedes solicitar información sobre los datos que tenemos asociados a tu licencia.</li>
+      <li><strong>Rectificación:</strong> Si detectas algún error en tus datos de licencia, puedes contactarnos para corregirlo.</li>
+      <li><strong>Eliminación:</strong> Puedes solicitar la eliminación de los datos asociados a tu licencia (clave, ID de dispositivo y fecha de activación) en cualquier momento. Esto invalidará tu licencia.</li>
+      <li><strong>Portabilidad:</strong> Todos tus proyectos y contenido están en tu dispositivo; puedes acceder, copiar y mover esos archivos libremente.</li>
+    </ul>
+
+    <p>Para ejercer cualquiera de estos derechos, contáctanos en <strong>soporte@chronivault.com</strong>.</p>
+  </section>
+
+  <!-- Sección 8 -->
+  <section id="s8">
+    <h2><span class="num">8</span> Retención de Datos</h2>
+    <p>Los datos de licencia (clave, ID de dispositivo, fecha de activación) se conservan mientras tu licencia esté activa. Si solicitas la eliminación de tu licencia o si esta no se renueva, tus datos serán eliminados de nuestros servidores en un plazo máximo de 30 días.</p>
+    <p>El contenido de tu aplicación (proyectos, eventos, archivos) permanece en tu dispositivo hasta que lo elimines tú mismo.</p>
+  </section>
+
+  <!-- Sección 9 -->
+  <section id="s9">
+    <h2><span class="num">9</span> Menores de Edad</h2>
+    <p>ChroniVault no está dirigido a menores de 13 años. No recopilamos intencionalmente información personal de niños menores de 13 años. Si eres padre o tutor y crees que tu hijo ha proporcionado información personal a través de nuestra aplicación, contáctanos para que podamos eliminar dicha información.</p>
+  </section>
+
+  <!-- Sección 10 -->
+  <section id="s10">
+    <h2><span class="num">10</span> Cambios a esta Política</h2>
+    <p>Podemos actualizar esta Política de Privacidad ocasionalmente. Cuando realicemos cambios significativos, lo notificaremos dentro de la aplicación o mediante un aviso en nuestra página web. Te recomendamos revisar esta página periódicamente.</p>
+    <p>El uso continuado de ChroniVault después de la publicación de cambios constituye tu aceptación de la política actualizada.</p>
+  </section>
+
+  <!-- Sección 11 / Contacto -->
+  <section id="s11">
+    <h2><span class="num">11</span> Contacto</h2>
+    <p>Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad o el manejo de tus datos personales, puedes contactarnos:</p>
+    <ul>
+      <li><strong>Correo electrónico:</strong> soporte@chronivault.com</li>
+      <li><strong>Tiempo de respuesta:</strong> Respondemos en un plazo de 5 días hábiles</li>
+    </ul>
+  </section>
+
+  <!-- Contact card -->
+  <div class="contact-card">
+    <h2>¿Preguntas sobre tu privacidad?</h2>
+    <p>Estamos aquí para ayudarte. Escríbenos a nuestro correo de soporte y te responderemos en 5 días hábiles.</p>
+    <span class="contact-email">soporte@chronivault.com</span>
+  </div>
+
+  <footer>
+    <p>© 2025–2026 <strong>ChroniVault</strong>. Todos los derechos reservados.</p>
+    <p style="margin-top: 8px; font-size: 12px;">Esta política de privacidad aplica a las versiones de ChroniVault para Android y Windows.</p>
+  </footer>
+
+</div>
