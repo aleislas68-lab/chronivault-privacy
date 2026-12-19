@@ -1,2 +1,3 @@
 # chronivault-privacy
-Política de Privacidad y Términos de Servicio de ChroniVault
+
+La política de privacidad de ChroniVault está en https://chronivaultapp.com/privacidad. Esta página solo redirige allí.
